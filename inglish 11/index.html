@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#061a19" />
+  <meta name="description" content="Atelier — an elegant browser-based photo editor." />
+  <title>Atelier — Photo Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro-open">
+  <!-- BEGIN RULE: Intro screen -->
+  <div class="intro" id="intro">
+    <div class="curtain curtain-l"></div>
+    <div class="curtain curtain-r"></div>
+    <div class="intro-content">
+      <span class="intro-mark">A</span>
+      <h1>Welcome</h1>
+      <p>Your digital darkroom. Shape the light, one pixel at a time.</p>
+      <button class="intro-btn" id="enterBtn" type="button">Enter the studio <span>→</span></button>
+    </div>
+  </div>
+  <!-- END RULE: Intro screen -->
+
+  <div class="app-shell">
+    <!-- BEGIN RULE: Top navigation and editor identity -->
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Atelier home">
+        <span class="brand-mark">A</span>
+        <span>
+          <strong>Atelier</strong>
+          <small>Visual craftsmanship</small>
+        </span>
+      </a>
+      <div class="topbar-meta">
+        <span class="status-dot"></span>
+        <span id="statusText">Ready for your image</span>
+      </div>
+    </header>
+    <!-- END RULE: Top navigation and editor identity -->
+
+    <!-- BEGIN RULE: Main editor workspace -->
+    <main class="workspace">
+      <!-- BEGIN RULE: Image preview area -->
+      <section class="canvas-panel" aria-label="Image workspace">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">The studio</span>
+            <h1>Shape the light.</h1>
+          </div>
+          <div class="image-meta" id="imageMeta">No image selected</div>
+        </div>
+
+        <div class="canvas-stage" id="dropZone">
+          <div class="stage-grid"></div>
+          <div class="compare" id="compare">
+            <figure><figcaption>Original</figcaption><canvas id="originalCanvas" aria-label="Original image"></canvas></figure>
+            <figure><figcaption>Edited</figcaption><canvas id="canvas" aria-label="Edited image preview"></canvas></figure>
+          </div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">✦</div>
+            <h2>Begin with an image</h2>
+            <p>Drop a photograph here or choose one from your collection.</p>
+            <label class="button button-gold" for="fileInput">Open image <span>↗</span></label>
+            <p class="file-note">JPG, PNG or WEBP · up to 25 MB</p>
+          </div>
+          <div class="drop-overlay" id="dropOverlay">Release to open</div>
+        </div>
+
+        <div class="canvas-footer">
+          <div class="tip"><span class="tip-key">Tip</span> Use <kbd>O</kbd> to open and <kbd>Ctrl</kbd> + <kbd>S</kbd> to save.</div>
+          <div class="zoom-control">
+            <button class="icon-button" id="zoomOut" aria-label="Zoom out">−</button>
+            <span id="zoomValue">100%</span>
+            <button class="icon-button" id="zoomIn" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+      </section>
+      <!-- END RULE: Image preview area -->
+
+      <!-- BEGIN RULE: Editing tools sidebar -->
+      <aside class="control-panel" aria-label="Editing controls">
+        <div class="control-header">
+          <span class="eyebrow">Your tools</span>
+          <button class="reset-link" id="resetButton" type="button">Reset all</button>
+        </div>
+
+        <div class="primary-actions">
+          <label class="action-card action-card-primary" for="fileInput">
+            <span class="action-icon">＋</span>
+            <span><strong>Open image</strong><small>Choose from your device</small></span>
+            <span class="action-arrow">↗</span>
+          </label>
+          <button class="action-card" id="saveButton" type="button">
+            <span class="action-icon">↓</span>
+            <span><strong>Save creation</strong><small>Download as a JPG</small></span>
+            <span class="action-arrow">↗</span>
+          </button>
+        </div>
+        <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" hidden />
+
+        <div class="divider"></div>
+
+        <section class="tool-section">
+          <div class="section-title"><span>01</span><h2>Tone</h2></div>
+          <div class="tool-grid">
+            <button class="tool-button" data-action="gray" type="button"><span class="tool-symbol">◐</span><span>Monochrome</span></button>
+            <button class="tool-button" data-action="bw" type="button"><span class="tool-symbol">◑</span><span>Black &amp; white</span></button>
+            <button class="tool-button" data-action="brighter" type="button"><span class="tool-symbol">☼</span><span>Brighten</span></button>
+            <button class="tool-button" data-action="darker" type="button"><span class="tool-symbol">◒</span><span>Deepen</span></button>
+            <button class="tool-button" data-action="invert" type="button"><span class="tool-symbol">◉</span><span>Invert</span></button>
+          </div>
+        </section>
+
+        <section class="tool-section">
+          <div class="section-title"><span>02</span><h2>Composition</h2></div>
+          <button class="wide-tool" data-action="mirror" type="button"><span class="tool-symbol">⇄</span><span><strong>Flip mirror</strong><small>Reflect the image horizontally</small></span><span>→</span></button>
+        </section>
+
+        <div class="panel-footnote"><span class="seal">A</span><p>Crafted for the details that make an image yours.</p></div>
+      </aside>
+      <!-- END RULE: Editing tools sidebar -->
+    </main>
+    <!-- END RULE: Main editor workspace -->
+
+    <!-- BEGIN RULE: Footer information -->
+    <footer class="footer"><span>ATELIER / DIGITAL DARKROOM</span><span>Private by design · Images stay in your browser</span></footer>
+    <!-- END RULE: Footer information -->
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
